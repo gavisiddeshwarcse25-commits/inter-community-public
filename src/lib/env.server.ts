@@ -176,6 +176,7 @@ export const serverEnvSchema = z.object({
   ),
   SUPABASE_SERVICE_ROLE_KEY: z.preprocess(emptyToUndefined, z.string().min(1).optional()),
   GEMINI_API_KEY: z.preprocess(emptyToUndefined, z.string().min(1).optional()),
+  REVIEWER_PASSCODE: z.preprocess(emptyToUndefined, z.string().min(1).optional()),
 });
 
 export type ServerEnv = z.infer<typeof serverEnvSchema>;
@@ -187,6 +188,7 @@ export interface ServerEnvInput {
   PGBOSS_DATABASE_URL?: string;
   SUPABASE_SERVICE_ROLE_KEY?: string;
   GEMINI_API_KEY?: string;
+  REVIEWER_PASSCODE?: string;
 }
 
 /**
@@ -204,6 +206,7 @@ export function parseServerEnv(input?: ServerEnvInput): ServerEnv {
     PGBOSS_DATABASE_URL: process.env.PGBOSS_DATABASE_URL,
     SUPABASE_SERVICE_ROLE_KEY: process.env.SUPABASE_SERVICE_ROLE_KEY,
     GEMINI_API_KEY: process.env.GEMINI_API_KEY,
+    REVIEWER_PASSCODE: process.env.REVIEWER_PASSCODE,
   };
 
   const result = serverEnvSchema.safeParse(source);

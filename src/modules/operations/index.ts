@@ -1,11 +1,8 @@
 /**
- * Operations & Work Order Module (Stage 09 to Stage 12)
+ * Operations & Authority Triage Module
  * Responsibilities:
- * - Admin report triage & AI suggestion review
- * - Duplicate report linking & asset association
- * - Work order dispatch to field officers
- * - Field completion proof capture & before/after review
- *
- * Note: Scaffolding deferred to Stage 09+.
+ * - Authority report queue listing & status filtering
+ * - Strict lifecycle status transitions & progress note logging
  */
-export const OPERATIONS_MODULE_READY = false;
+export * from "./schema";
+export const OPERATIONS_MODULE_READY = true;

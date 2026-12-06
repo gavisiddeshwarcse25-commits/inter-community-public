@@ -1,0 +1,59 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+enum ReportStatus {
+  SUBMITTED
+  IN_REVIEW
+  IN_PROGRESS
+  RESOLVED
+}
+
+model Report {
+  id           String        @id @default(uuid()) @db.Uuid
+  referenceId  String        @unique @map("reference_id")
+  description  String        @db.Text
+  category     String
+  locationText String        @map("location_text")
+  status       ReportStatus  @default(SUBMITTED)
+  createdAt    DateTime      @default(now()) @map("created_at")
+  updatedAt    DateTime      @updatedAt @map("updated_at")
+  activityLogs ActivityLog[]
+  evidence     Evidence[]
+
+  @@index([status])
+  @@index([createdAt])
+  @@map("reports")
+}
+
+model ActivityLog {
+  id             String        @id @default(uuid()) @db.Uuid
+  reportId       String        @map("report_id") @db.Uuid
+  previousStatus ReportStatus? @map("previous_status")
+  newStatus      ReportStatus  @map("new_status")
+  note           String?       @db.Text
+  createdAt      DateTime      @default(now()) @map("created_at")
+  report         Report        @relation(fields: [reportId], references: [id], onDelete: Cascade)
+
+  @@index([reportId, createdAt])
+  @@map("activity_logs")
+}
+
+model Evidence {
+  id          String   @id @default(uuid()) @db.Uuid
+  reportId    String   @map("report_id") @db.Uuid
+  fileName    String   @map("file_name")
+  mimeType    String   @map("mime_type")
+  storagePath String   @map("storage_path")
+  createdAt   DateTime @default(now()) @map("created_at")
+  report      Report   @relation(fields: [reportId], references: [id], onDelete: Cascade)
+
+  @@index([reportId])
+  @@map("evidence")
+}

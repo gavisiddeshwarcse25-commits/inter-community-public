@@ -13,12 +13,12 @@ describe("Application Shell & Navigation", () => {
     expect(screen.getByText("Independent / Community Mode")).toBeInTheDocument();
   });
 
-  it("renders Navbar navigation links", () => {
+  it("renders Navbar navigation links with functional routes", () => {
     render(<Navbar />);
-    expect(screen.getByRole("link", { name: /overview/i })).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: /track report/i })).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: /admin triage/i })).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: /field tasks/i })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: /overview/i })).toHaveAttribute("href", "/");
+    expect(screen.getByRole("link", { name: /report issue/i })).toHaveAttribute("href", "/report");
+    expect(screen.getByRole("link", { name: /track report/i })).toHaveAttribute("href", "/track");
+    expect(screen.getByRole("link", { name: /admin triage/i })).toHaveAttribute("href", "/admin");
   });
 
   it("renders the Footer with disclaimer and assistive civic-tech notice", () => {
@@ -30,12 +30,26 @@ describe("Application Shell & Navigation", () => {
     expect(screen.getByText(/Homingo Hack Days 2026/i)).toBeInTheDocument();
   });
 
-  it("renders HomePage shell banner and stage guardrails", () => {
+  it("renders HomePage hero, workflow CTAs, and exhibition scope notice", () => {
     render(<HomePage />);
     expect(
       screen.getByRole("heading", { name: /Public Infrastructure Asset Monitoring System/i })
     ).toBeInTheDocument();
-    expect(screen.getByText(/Stage 01 — Application Shell & Foundation/i)).toBeInTheDocument();
-    expect(screen.getByText(/Architecture Guardrails & Stage Discipline/i)).toBeInTheDocument();
+    expect(
+      screen.getByText(/Exhibition MVP — End-to-End Citizen & Authority Workflow/i)
+    ).toBeInTheDocument();
+    expect(screen.getByText(/Independent \/ Community Mode:/i)).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: /report an issue/i })).toHaveAttribute(
+      "href",
+      "/report"
+    );
+    expect(
+      screen.getAllByRole("link", { name: /track report/i })[0]
+    ).toHaveAttribute("href", "/track");
+    expect(screen.getByRole("link", { name: /authority dashboard/i })).toHaveAttribute(
+      "href",
+      "/admin"
+    );
+    expect(screen.getByText(/Architecture Guardrails & Exhibition Scope/i)).toBeInTheDocument();
   });
 });
